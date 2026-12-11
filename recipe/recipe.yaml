@@ -9,11 +9,16 @@ package:
   version: ${{ version }}
 
 source:
-  # Build from the GitHub tag tarball. Since v0.5.4 upstream's setup.py handles the
-  # dual grammar layout (tree-sitter-markdown/src/ + tree-sitter-markdown-inline/src/),
-  # so the old setup.py patch is no longer needed.
+  # Upstream stopped publishing to PyPI after v0.5.1 (latest there is 0.5.1; v0.5.2 + v0.5.3
+  # were GitHub-release-only). Build from the GitHub tag tarball.
+  # Patch fixes setup.py to find parser.c + scanner.c in the dual-grammar subdirectory
+  # layout (tree-sitter-markdown/src/ + tree-sitter-markdown-inline/src/) — v0.5.3
+  # upstream restructured setup.py to expect a flat src/ layout that doesn't match
+  # what the tarball ships. Reported upstream.
   url: https://github.com/tree-sitter-grammars/tree-sitter-markdown/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 481ce2c1cce7b1130bc8455c186052bd0fa461f1ff488666994c6a3da7fca2ac
+  patches:
+    - patches/0001-fix-setup-py-dual-grammar-paths.patch
 
 build:
   number: 0
